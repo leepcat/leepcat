@@ -1,0 +1,34 @@
+rateLimit:
+  concurrency: 1
+  delayMs: 1000
+
+sync:
+  initialLookbackMonths: 6
+  minSyncIntervalHours: 24
+  runIntervalMinutes: 60
+  overlapMinutes: 60
+  dbBatchSize: 100
+
+retry:
+  maxRetries: 3
+  baseBackoffMs: 1000
+  jitterFactor: 0.25
+  timeoutMs: 30000
+  maxRateLimitWaitMs: 120000
+  lowRateLimitThreshold: 500
+  rateLimitBufferMs: 1000
+
+analyzer:
+  stalePrDays: 30
+  unclaimedShortlistLimit: 25
+  readmeExcerptLength: 400
+  topOutsideLimit: 5
+  topContribShareLimit: 3
+
+cache:
+  maxSizeMb: 64
+  listTtlMinutes: 10
+  reportTtlMinutes: 60
+
+logging:
+  level: info

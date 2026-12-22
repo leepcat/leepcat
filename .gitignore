@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build & caches
+dist/
+.vite/
+*.log
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Local data & SQLite files
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# OS files
+.DS_Store
