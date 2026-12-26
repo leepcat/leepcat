@@ -412,7 +412,7 @@ test("full flow, routing, refresh persistence, Float reset, and PAT security", a
   await mockBackendApi(page2);
   await page2.goto("/");
   await expect(
-    page2.getByRole("heading", { name: "Understand any repository." })
+    page2.getByRole("heading", { name: "See if a repo welcomes contributors." })
   ).toBeVisible();
   await page2.close();
 
@@ -443,7 +443,7 @@ test("full flow, routing, refresh persistence, Float reset, and PAT security", a
 
   await page.getByLabel("Leepcat Landing").click();
   await expect(
-    page.getByRole("heading", { name: "Understand any repository." })
+    page.getByRole("heading", { name: "See if a repo welcomes contributors." })
   ).toBeVisible();
 });
 
@@ -453,7 +453,7 @@ test("unknown hash routes fall back safely and corrupted storage recovers", asyn
   await mockBackendApi(page);
   await page.goto("/#/nonexistent-admin-route");
   await expect(
-    page.getByRole("heading", { name: "Understand any repository." })
+    page.getByRole("heading", { name: "See if a repo welcomes contributors." })
   ).toBeVisible();
 
   await page.evaluate(() => {
@@ -461,7 +461,7 @@ test("unknown hash routes fall back safely and corrupted storage recovers", asyn
   });
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "Understand any repository." })
+    page.getByRole("heading", { name: "See if a repo welcomes contributors." })
   ).toBeVisible();
 });
 
@@ -478,7 +478,7 @@ test("aborting mid-flight via Leepcat logo prevents stale results", async ({
   // Reset via Leepcat logo while fetch is in flight
   await page.getByLabel("Leepcat Landing").click();
   await expect(
-    page.getByRole("heading", { name: "Understand any repository." })
+    page.getByRole("heading", { name: "See if a repo welcomes contributors." })
   ).toBeVisible();
 
   // Wait past the mocked delay to ensure stale response does not overwrite Landing
@@ -492,7 +492,7 @@ test("aborting mid-flight via Leepcat logo prevents stale results", async ({
 
   await page.getByRole("button", { name: "Home", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Understand any repository." })
+    page.getByRole("heading", { name: "See if a repo welcomes contributors." })
   ).toBeVisible();
 });
 
