@@ -80,14 +80,6 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const isLibrary = !isLoading && route === "library";
-    document.documentElement.classList.toggle("hide-scrollbar", isLibrary);
-    return () => {
-      document.documentElement.classList.remove("hide-scrollbar");
-    };
-  }, [isLoading, route]);
-
-  useEffect(() => {
     function handleHashChange() {
       setRoute(getRouteFromHash());
       setInputError(null);
