@@ -283,9 +283,9 @@ export function App() {
 
       {!isLoading && route === "home" && !report && (
         <main className="home-container">
-          <h1 className="hero-title">Understand any repository.</h1>
+          <h1 className="hero-title">See if a repo welcomes contributors.</h1>
           <p className="hero-subtitle">
-            Paste a GitHub link and get its key metrics in clear tables.
+            Check merge times, outside PR activity, and unclaimed issues before you dive in.
           </p>
 
           <SearchBar
@@ -325,13 +325,13 @@ export function App() {
           </div>
 
           <div className="token-hint">
-            <span>Don&apos;t have a GitHub personal access token yet?</span>
+            <span>Searching a repo outside the library?</span>
             <button
               type="button"
               className="token-hint-btn"
               onClick={() => handleNavigate("help")}
             >
-              Learn how to get one →
+              Get a GitHub token →
             </button>
           </div>
         </main>

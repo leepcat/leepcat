@@ -1,8 +1,8 @@
 <div align="center">
   <img src="./frontend/public/appLogo.svg" alt="Leepcat logo" width="64" height="64" />
   <h1>Leepcat</h1>
-  <p><strong>Understand any GitHub repository.</strong></p>
-  <p>Paste a GitHub link and get its key health, contributor, and issue metrics in clear, readable tables.</p>
+  <p><strong>See if a repo welcomes contributors.</strong></p>
+  <p>Check merge times, outside PR activity, and unclaimed issues before you dive in.</p>
 </div>
 
 ---
