@@ -193,5 +193,22 @@ export function startSyncer(): void {
 }
 
 if (require.main === module) {
-  startSyncer();
+  if (process.argv.includes("--once")) {
+    void (async () => {
+      let exitCode = 0;
+      try {
+        await runSyncCycle();
+      } catch (err) {
+        log.error({ err }, "One-shot sync cycle failed");
+        exitCode = 1;
+      } finally {
+        await closeDb().catch((err) =>
+          log.error({ err }, "Error while closing database")
+        );
+        process.exit(exitCode);
+      }
+    })();
+  } else {
+    startSyncer();
+  }
 }
