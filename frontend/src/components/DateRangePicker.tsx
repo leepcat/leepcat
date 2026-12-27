@@ -65,22 +65,13 @@ export function DateRangePicker({
   );
   const todayTime = dayTimeUTC(todayUtc);
 
-  const [open, setOpen] = useState(false);
+  type ActiveField = "start" | "end" | null;
+  const [activeField, setActiveField] = useState<ActiveField>(null);
+  const open = activeField !== null;
   const [viewYear, setViewYear] = useState(endDate.getUTCFullYear());
   const [viewMonth, setViewMonth] = useState(endDate.getUTCMonth());
-  const [draftStart, setDraftStart] = useState<Date>(startDate);
-  const [draftEnd, setDraftEnd] = useState<Date | null>(endDate);
-  const [pickingEnd, setPickingEnd] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) {
-      setDraftStart(startDate);
-      setDraftEnd(endDate);
-      setPickingEnd(false);
-    }
-  }, [startDate, endDate, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -89,13 +80,13 @@ export function DateRangePicker({
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
       ) {
-        setOpen(false);
+        setActiveField(null);
       }
     }
     function handleEsc(e: KeyboardEvent) {
       if (e.key === "Escape") {
         e.stopPropagation();
-        setOpen(false);
+        setActiveField(null);
       }
     }
     document.addEventListener("mousedown", handleOutside);
@@ -106,13 +97,14 @@ export function DateRangePicker({
     };
   }, [open]);
 
-  function openCalendar(focusDate: Date) {
+  function toggleField(field: "start" | "end", focusDate: Date) {
+    if (activeField === field) {
+      setActiveField(null);
+      return;
+    }
     setViewYear(focusDate.getUTCFullYear());
     setViewMonth(focusDate.getUTCMonth());
-    setDraftStart(startDate);
-    setDraftEnd(endDate);
-    setPickingEnd(false);
-    setOpen(true);
+    setActiveField(field);
   }
 
   function prevMonth() {
@@ -141,21 +133,16 @@ export function DateRangePicker({
   }
 
   function handleDayClick(day: Date) {
-    if (dayTimeUTC(day) > todayTime) return;
+    if (dayTimeUTC(day) > todayTime || !activeField) return;
 
-    if (!pickingEnd) {
-      setDraftStart(day);
-      setDraftEnd(null);
-      setPickingEnd(true);
+    if (activeField === "start") {
+      const nextEnd = dayTimeUTC(day) > dayTimeUTC(endDate) ? day : endDate;
+      onChange(day, nextEnd);
     } else {
-      const s = dayTimeUTC(day) < dayTimeUTC(draftStart) ? day : draftStart;
-      const e = dayTimeUTC(day) < dayTimeUTC(draftStart) ? draftStart : day;
-      setDraftStart(s);
-      setDraftEnd(e);
-      setPickingEnd(false);
-      onChange(s, e);
-      setOpen(false);
+      const nextStart = dayTimeUTC(day) < dayTimeUTC(startDate) ? day : startDate;
+      onChange(nextStart, day);
     }
+    setActiveField(null);
   }
 
   const firstDayOfMonth = new Date(Date.UTC(viewYear, viewMonth, 1));
@@ -178,8 +165,8 @@ export function DateRangePicker({
       <div className="date-grid">
         <button
           type="button"
-          className={`date-trigger${open ? " active" : ""}`}
-          onClick={() => (open ? setOpen(false) : openCalendar(startDate))}
+          className={`date-trigger${activeField === "start" ? " active" : ""}`}
+          onClick={() => toggleField("start", startDate)}
           aria-label="Select start date"
         >
           <span className="date-trigger-label">From</span>
@@ -188,8 +175,8 @@ export function DateRangePicker({
 
         <button
           type="button"
-          className={`date-trigger${open ? " active" : ""}`}
-          onClick={() => (open ? setOpen(false) : openCalendar(endDate))}
+          className={`date-trigger${activeField === "end" ? " active" : ""}`}
+          onClick={() => toggleField("end", endDate)}
           aria-label="Select end date"
         >
           <span className="date-trigger-label">To</span>
@@ -238,12 +225,10 @@ export function DateRangePicker({
 
               const t = dayTimeUTC(cell);
               const isFuture = t > todayTime;
-              const isStart = sameDayUTC(cell, draftStart);
-              const isEnd = draftEnd ? sameDayUTC(cell, draftEnd) : false;
+              const isStart = sameDayUTC(cell, startDate);
+              const isEnd = sameDayUTC(cell, endDate);
               const isInRange =
-                draftEnd !== null &&
-                t > dayTimeUTC(draftStart) &&
-                t < dayTimeUTC(draftEnd);
+                t > dayTimeUTC(startDate) && t < dayTimeUTC(endDate);
 
               let cls = "calendar-day";
               if (isStart || isEnd) cls += " selected";
@@ -265,7 +250,7 @@ export function DateRangePicker({
           </div>
 
           <div className="calendar-footer">
-            {pickingEnd ? "Select end date" : "Select start date"}
+            {activeField === "end" ? "Select end date" : "Select start date"}
           </div>
         </div>
       )}
